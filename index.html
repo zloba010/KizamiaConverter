@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KizamiaConverter — all to all</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <script>
+    (function () {
+      var t = localStorage.getItem('kizamiaConverterTheme');
+      if (t === 'light' || t === 'dark' || t === 'glass') {
+        document.body.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+
+  <button class="theme-toggle" id="themeToggle" title="Сменить тему">
+    <span id="themeIcon">☀️</span>
+  </button>
+
+  <div class="app">
+    <header>
+      <h1>Kizamia<span>Converter</span></h1>
+      <p class="tagline">Конвертация файлов прямо в браузере. Без загрузки на сервер.</p>
+    </header>
+
+    <section id="step1" class="step">
+      <h2>Что будем конвертировать?</h2>
+      <div class="theme-grid">
+        <button class="theme-card" data-kind="image">
+          <span class="theme-icon">🖼️</span>
+          <span class="theme-name">Изображения</span>
+          <span class="theme-desc">PNG, JPEG, WebP, AVIF, HEIC, TIFF, GIF, BMP, JXL, SVG…</span>
+        </button>
+        <button class="theme-card" data-kind="audio">
+          <span class="theme-icon">🎵</span>
+          <span class="theme-name">Аудио</span>
+          <span class="theme-desc">MP3, WAV, FLAC, OGG, AAC, M4A, Opus, WMA, AIFF…</span>
+        </button>
+        <button class="theme-card" data-kind="document">
+          <span class="theme-icon">📄</span>
+          <span class="theme-name">Документы</span>
+          <span class="theme-desc">DOCX, XLSX, ODT, RTF, CSV, MD, HTML, EPUB, TXT, PDF…</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="step2" class="step hidden">
+      <div class="step-header">
+        <button class="back-btn" id="backToStep1">← Назад</button>
+        <h2>Загрузите ваши файлы</h2>
+      </div>
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" multiple hidden>
+        <p>Перетащите файлы сюда или <button type="button" id="browseBtn">выберите</button></p>
+        <p class="hint" id="fileHint">Можно выбрать несколько файлов. Лимит: 100 МБ на файл.</p>
+      </div>
+      <div id="fileList" class="file-list"></div>
+      <button id="proceedToFormat" class="primary" disabled>Далее →</button>
+    </section>
+
+    <section id="step3" class="step hidden">
+      <div class="step-header">
+        <button class="back-btn" id="backToStep2">← Назад</button>
+        <h2>Выберите целевой формат</h2>
+      </div>
+      <div class="format-row">
+        <label for="targetFormat">Конвертировать в:</label>
+        <select id="targetFormat"></select>
+      </div>
+      <p class="hint" id="losslessHint"></p>
+      <button id="convertBtn" class="primary">Сконвертировать</button>
+      <div class="progress hidden" id="progress">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText"></span>
+      </div>
+      <p class="error hidden" id="error"></p>
+    </section>
+
+    <section id="step4" class="step hidden">
+      <div class="step-header">
+        <button class="back-btn" id="backToStep3">← Назад</button>
+        <h2>Готово!</h2>
+      </div>
+      <div id="resultList" class="result-list"></div>
+      <button id="downloadAllBtn" class="download-btn hidden">Скачать всё архивом (ZIP)</button>
+      <div class="result-actions">
+        <button id="resetSameKindBtn" class="secondary">Конвертировать ещё (тот же тип)</button>
+        <button id="goHomeBtn" class="primary">На главную</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Всё работает локально. Файлы не покидают ваше устройство.</p>
+    <p class="credit">Проект написан <a href="https://github.com/zloba010" target="_blank" rel="noopener">kizamia</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
